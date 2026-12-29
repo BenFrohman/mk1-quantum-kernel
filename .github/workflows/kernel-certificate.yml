@@ -212,7 +212,16 @@ jobs:
           # Build every source module so a file outside the default targets still has an .olean to replay.
           while read -r m; do
             [ -n "$m" ] || continue
-            lake build "$m"
+            if lake build "$m"; then
+              echo "built target $m"
+            else
+              # Not a Lake target: compile the source file so the checker has an .olean to replay.
+              src="${m//.//}.lean"
+              out=".lake/build/lib/lean/${m//.//}.olean"
+              test -f "$src"
+              mkdir -p "$(dirname "$out")"
+              lake env lean -o "$out" "$src"
+            fi
           done < cert-out/source-modules.txt
           while read -r m; do
             [ -n "$m" ] || continue
