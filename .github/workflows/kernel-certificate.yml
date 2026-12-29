@@ -137,6 +137,12 @@ jobs:
           print(f'{len(mods)} modules')
           PY
           lake env lean cert-out/KernelCertificateAudit.lean > cert-out/axioms.raw.txt 2>&1 || { cat cert-out/axioms.raw.txt; exit 1; }
+          # Lake prints this manifest notice on stdout. Keep it in the artifact, and still fail on every other unexpected line.
+          if grep -q '^warning: manifest out of date:' cert-out/axioms.raw.txt; then
+            grep '^warning: manifest out of date:' cert-out/axioms.raw.txt > cert-out/lake-warnings.txt
+            grep -v '^warning: manifest out of date:' cert-out/axioms.raw.txt > cert-out/axioms.filtered.txt
+            mv cert-out/axioms.filtered.txt cert-out/axioms.raw.txt
+          fi
           python3 - <<'PY' > cert-out/axioms.txt || { tail -50 cert-out/axioms.txt; exit 1; }
           import re, sys
 
