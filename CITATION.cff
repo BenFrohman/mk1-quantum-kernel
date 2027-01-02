@@ -13,3 +13,4 @@ version: "0.1.0"
 repository-code: "https://github.com/BenFrohman/mk1-quantum-kernel"
 license: Apache-2.0
 abstract: "Exact statevector simulation of a 2-qubit ZZ-feature-map fidelity kernel estimated by compute-uncompute, with tests, a Lean 4 check of basic kernel properties, and a short technical note. No claim of quantum advantage."
+doi: "10.5281/zenodo.23934622"
